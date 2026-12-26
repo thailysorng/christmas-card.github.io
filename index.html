@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>Merry Christmas</title>
+
+    <meta name="claude:search"
+          content="A snowy Christmas Eve greeting card page with a big wrapped present. Opening the present reveals a love letter and a photo in a pixel-art Christmas living room.">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Dancing+Script:wght@500;700&family=Press+Start+2P&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Snow Animation -->
+    <canvas id="snow" aria-hidden="true"></canvas>
+
+    <!-- Christmas Lights -->
+    <div class="lights" id="lights" aria-hidden="true"></div>
+
+    <!-- Moon -->
+    <div class="moon"></div>
+
+    <!-- Snow Hills -->
+    <div class="hill a"></div>
+    <div class="hill b"></div>
+
+    <!-- Christmas Tree -->
+    <div class="tree" style="left:3%" aria-hidden="true">
+        <svg viewBox="0 0 16 20" shape-rendering="crispEdges">
+            <path fill="#2d8a5f"
+                  d="M7 2h2v2H7zM6 4h4v2H6zM5 6h6v2H5zM6 8h4v1H6zM4 9h8v2H4zM3 11h10v2H3zM5 13h6v1H5zM3 14h10v2H3zM1 16h14v2H1z"/>
+            <path fill="#7a4a26" d="M6 18h4v2H6z"/>
+            <path fill="#ffd35c"
+                  d="M7 0h2v2H7zM9 10h1v1H9zM4 16h1v1H4z"/>
+            <path fill="#ff5d6c"
+                  d="M6 6h1v1H6zM5 12h1v1H5zM11 15h1v1h-1z"/>
+        </svg>
+    </div>
+
+    <!-- Snowman -->
+    <div class="tree" style="right:3%" aria-hidden="true">
+        <svg viewBox="0 0 16 20" shape-rendering="crispEdges">
+            <path fill="#2b0a1a" d="M5 0h6v4h2v1H3V4h2z"/>
+            <path fill="#fff"
+                  d="M5 5h6v5H5zM4 11h8v1H4zM3 12h10v7H3zM4 19h8v1H4z"/>
+            <path fill="#d7263d"
+                  d="M5 3h6v1H5zM4 10h8v1H4zM10 11h2v3h-2z"/>
+            <path fill="#2b0a1a"
+                  d="M6 6h1v1H6zM9 6h1v1H9zM7 13h1v1H7zM7 15h1v1H7zM7 17h1v1H7z"/>
+            <path fill="#ff8c2f" d="M8 7h3v1H8z"/>
+        </svg>
+    </div>
+
+    <!-- Main Heading -->
+    <h1>Merry Christmas</h1>
+    <p class="hint">There’s a present waiting for you</p>
+
+    <!-- Gift Box -->
+    <button id="gift" aria-label="Open the present">
+        <svg viewBox="0 0 32 32"
+             shape-rendering="crispEdges"
+             aria-hidden="true">
+
+            <!-- Gift Box -->
+            <path fill="#2b0a1a" d="M3 15h26v16H3z"/>
+            <path fill="#d7263d" d="M4 16h24v14H4z"/>
+            <path fill="#97152e" d="M24 16h4v14h-4zM4 16h24v2H4z"/>
+            <path fill="#ff6b6b" d="M5 19h2v8H5zM5 28h2v1H5z"/>
+
+            <!-- Ribbon -->
+            <path fill="#ffd35c" d="M13 16h6v14h-6z"/>
+            <path fill="#d99a1e" d="M17 16h2v14h-2zM13 16h6v2h-6z"/>
+
+            <!-- Decorations -->
+            <g fill="#fff6e6">
+                <path d="M8 20h2v2H8zM10 26h2v2h-2zM21 21h2v2h-2zM21 27h2v2h-2z"/>
+                <path class="spark"
+                      d="M1 5h1v3H1zM0 6h3v1H0zM30 21h1v3h-1zM29 22h3v1h-3z"/>
+                <path class="spark" style="animation-delay:.6s"
+                      d="M30 3h1v3h-1zM29 4h3v1h-3zM0 23h1v3H0zM-1 24h3v1h-3z"/>
+            </g>
+
+            <!-- Lid and Bow -->
+            <g class="lid">
+                <path fill="#2b0a1a"
+                      d="M7 2h6v1h2v2h2V3h2V2h6v1h1v6h-2v1h7v7H1v-7h7V9H6V3h1z"/>
+                <path fill="#ffd35c"
+                      d="M8 3h4v1h2v2h1v4h-4V9H8V8H7V4h1zM24 3h-4v1h-2v2h-1v4h4V9h3V8h1V4h-1z"/>
+                <path fill="#97152e"
+                      d="M9 5h3v1h1v2h-3V7H9zM23 5h-3v1h-1v2h3V7h1z"/>
+                <path fill="#d7263d" d="M2 11h28v5H2z"/>
+                <path fill="#ff6b6b" d="M3 12h8v1H3z"/>
+                <path fill="#97152e" d="M2 15h28v1H2zM26 11h4v5h-4z"/>
+                <path fill="#ffd35c" d="M13 8h6v8h-6z"/>
+                <path fill="#d99a1e" d="M17 8h2v8h-2z"/>
+                <path fill="#fff6c9" d="M14 9h2v1h-2zM8 4h2v1H8zM20 4h2v1h-2z"/>
+            </g>
+        </svg>
+
+        <span class="tag">TO: My Lover</span>
+    </button>
+
+    <!-- Christmas Card -->
+    <dialog id="card" tabindex="-1">
+
+        <!-- Pixel Art Living Room -->
+        <canvas id="room"
+                width="160"
+                height="80"
+                role="img"
+                aria-label="Pixel art living room with a fireplace, stockings, a Christmas tree and a snowy window">
+        </canvas>
+
+        <div class="cols">
+
+            <!-- Card Title -->
+            <div class="eve">
+                A Christmas Eve love note
+
+                <svg viewBox="0 0 64 10"
+                     shape-rendering="crispEdges"
+                     aria-hidden="true">
+                    <path stroke="#ffd35c"
+                          stroke-dasharray="2 2"
+                          d="M2 5.5h18M44 5.5h18"/>
+                    <path fill="#3fae76"
+                          d="M23 4h2V3h3v1h2v2h-2v1h-3V6h-2zM41 4h-2V3h-3v1h-2v2h2v1h3V6h2z"/>
+                    <path fill="#ff4d5e"
+                          d="M31 2h2v2h-2zM30 5h2v2h-2zM33 5h2v2h-2z"/>
+                </svg>
+            </div>
+
+            <!-- Photo -->
+            <div class="polaroid">
+                <div class="frame">
+                    <img src="together.png" alt="Our photo">
+                </div>
+                <span>You &amp; Me ₊˚⊹♡</span>
+            </div>
+
+            <!-- Edit Your Love Letter Here -->
+            <div class="letter">To my favorite person,
+
+If I could wrap up anything for you this Christmas, it would be the way I feel when you smile at me. No box is big enough.
+
+Merry Christmas. I love you.
+
+Forever yours ⁠♡ ꪮৎ</div>
+
+        </div>
+
+        <!-- Close Button -->
+        <button class="btn" id="close">
+            Close the present
+        </button>
+
+    </dialog>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
